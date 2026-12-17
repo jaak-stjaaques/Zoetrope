@@ -21,6 +21,7 @@
   WORST     everything up: four motors on the SPOKES' outer ring, sharp, every effect full, the LFO, a fast arp
   LATCH     hold ARP: the arpeggio goes on once the keys are let go
   TRANSPOSE a key pressed on the GLO page moves the KEY, and the SEQ with it
+  KEY       a note held with HOLD moves with the KEY too: a key pressed on GLO, the KEY knob
 A scenario FAILS when PEAK > 17500 (the soft ceiling sits at 16000), the DC > 300, a pitch is off by more than 4 cents,
 a sound is silent, or something above does not happen. The WAVs: build/host/check/."""
 import array
@@ -397,9 +398,23 @@ def transpose():
     check(abs(c - 200) < 5, f"a key on GLO (D, the key was C): the SEQ from {f0[0]:.1f} Hz to {f1[0]:.1f} Hz, {c:+.0f} cents (want +200)")
 
 
+def keyshift():
+    print("KEY: THE HELD NOTES")
+    # C4 held with HOLD; on GLO, the key D pressed (the held note moves +2), then the KEY knob one up (+1 more)
+    lines = PLAIN + [f"600 enc {K4} 50", "700 btn 3", "1000 keys 0x80", "1300 keys 0", "2000 btn 7",
+                     f"2500 keys {1 << 9}", "2600 keys 0", f"3500 enc {K1} 1", "4600 btn 3"]
+    a = run("keyshift", lines, 5000)
+    c0 = cents(freq(seg(a, 1.5, 1.9)), hz(60))
+    c1 = cents(freq(seg(a, 3.0, 3.4)), hz(60))
+    c2 = cents(freq(seg(a, 4.0, 4.4)), hz(60))
+    check(abs(c0) < 4 and abs(c1 - 200) < 4 and abs(c2 - 300) < 4,
+          f"C4 held ({c0:+.1f} cents); the key D on GLO: it moves to D4 ({c1:+.0f}, want +200); KEY one up: {c2:+.0f} (want +300)")
+
+
 build()
 only = sys.argv[1:]
-for f in (pitch, torque, bounce, brake, hold, cut, ring, focus, aliasing, effects, swing, sounds, worst, latch, transpose):
+for f in (pitch, torque, bounce, brake, hold, cut, ring, focus, aliasing, effects, swing, sounds, worst, latch, transpose,
+          keyshift):
     if not only or f.__name__ in only:
         f()
 print("\n" + ("ALL PASSED" if not fails else f"{len(fails)} FAILED"))

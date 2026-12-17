@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.2
+
+- **A new KEY moves the notes that are sounding**, held with HOLD too: on GLO, a key pressed (by the nearest way, as
+  the SEQ and the ARP move) or the KEY knob. Their motors slide to the new notes with their TORQUE and BOUNCE.
+- HOME: the words POWER CUT no longer cover the right motor's note (the sound line says CUT, the footer
+  POWER CUT: WINDING DOWN).
+- Footer messages that were too long for the screen shortened (POWER CUT, ARP LATCH, the motion lanes full).
+
 ## 0.0.1
 
 The first ZOETROPE, on Dinghy (taken from CEPHEID 0.0.2's platform): a motor synth. See

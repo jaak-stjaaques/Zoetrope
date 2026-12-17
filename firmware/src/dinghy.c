@@ -231,10 +231,13 @@ static void held_publish(void);
 static void midi_program(uint32_t p) { preset_load((uint8_t)(p % (FACTORY + USERS))); }
 
 static const char *say_glo_key(char *msg);
-static void glo_key(uint8_t note)               /* a key on the GLO page: the new KEY; the SEQ and the ARP move with it */
+/* a new KEY: the notes sounding (held with HOLD too) move with it, by the nearest way; their motors slide there */
+static void key_shift(int32_t d) { if (d) note_send(3, 0, d * 256, 0); }
+static void glo_key(uint8_t note)               /* a key on the GLO page: the new KEY; the SEQ, the ARP, the held notes move */
 {
     int32_t pc = note % 12, d = (pc - (int32_t)set.key + 18) % 12 - 6;
     set.key = (uint8_t)pc;
+    key_shift(d);
     xpose = (int8_t)(xpose + d);
     if (xpose > 12) xpose -= 12;
     if (xpose < -12) xpose += 12;
@@ -453,7 +456,7 @@ static void motion_touch(uint8_t id, uint8_t before)
     }
     if (i == LANES) {
         for (i = 0; i < LANES; i++) if (lane[i].id == 0xFF) break;
-        if (i == LANES) { say("MOTION: 4 LANES FULL (HOLD REC: CLEAR)"); return; }
+        if (i == LANES) { say("4 LANES FULL: HOLD REC"); return; }
         lane[i].id = id;
         for (uint32_t k = 0; k < PTS; k++) lane[i].pt[k] = before;
     }
@@ -816,7 +819,6 @@ static void draw_home_pic(void)
         if (on) put_note(b, voice_pub[i]); else put_str(b, "-");
         cv_text(cx - text_w(&UI_SMALL, b) / 2, 51, &UI_SMALL, b, on ? voice_colour[i] : C_INK_DIM, C_BG);
     }
-    if (cut_on) cv_text(224 - text_w(&UI_SMALL, "POWER CUT"), 51, &UI_SMALL, "POWER CUT", C_RED, C_BG);
     cv_blit(8, PIC_Y);
 }
 
@@ -1187,7 +1189,11 @@ static void edit_page(uint8_t page, const int32_t s[4])
             if (k == 2) { set.ch = (uint8_t)step_clamp(set.ch, s[k], 0, 16); midi_ch = set.ch; }
             if (k == 3) { set.sync_int = s[k] > 0; clock_set_sync(set.sync_int); }
         } else {
-            if (k == 0) set.key = (uint8_t)((set.key + 120 + s[k]) % 12);
+            if (k == 0) {
+                uint8_t was = set.key;
+                set.key = (uint8_t)((set.key + 120 + s[k]) % 12);
+                key_shift(((int32_t)set.key - was + 18) % 12 - 6);
+            }
             if (k == 1) set.scale = (uint8_t)(((int32_t)set.scale + (int32_t)SCALE_COUNT * 4 + s[k]) % (int32_t)SCALE_COUNT);
             if (k == 2) set.swing = (uint8_t)step_clamp(set.swing, s[k], 50, 75);
             if (k == 3) set.pure = s[k] > 0;
@@ -1379,7 +1385,7 @@ static void app_main(void)
             }
             /* SEL held: POWER CUT, for as long as it is held */
             if (i == BTN_SEL && (held_b & bit) && !(rec_on && !clk_run) && now - held_since[i] >= PUSH_MS) {
-                if (!sel_cut) say("POWER CUT: THE MOTORS WIND DOWN");
+                if (!sel_cut) say("POWER CUT: WINDING DOWN");
                 sel_cut = 1;
                 cut_on = 1;
             }
@@ -1389,7 +1395,7 @@ static void app_main(void)
                 if (i == BTN_ARP) {
                     long_done |= bit;
                     pat.v[PR_ARP_LATCH] = !pat.v[PR_ARP_LATCH];
-                    if (pat.v[PR_ARP_LATCH]) { pat.v[PR_ARP_ON] = 1; say("ARP LATCH: LET GO, IT PLAYS ON"); }
+                    if (pat.v[PR_ARP_LATCH]) { pat.v[PR_ARP_ON] = 1; say("LATCH: IT PLAYS ON"); }
                     else { arp_unlatch(); say("ARP LATCH OFF"); }
                 }
             }

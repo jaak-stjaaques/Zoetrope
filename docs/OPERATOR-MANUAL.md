@@ -203,9 +203,12 @@ DOUBLE, BACKWARDS). The SEQ follows **SWING**. The SEQ and the motion are not sa
 
 <p align="center"><img src="screenshots/glo.png" width="320" alt="GLO: the key C and the scale MINOR PENT on a keyboard, the swing marks top right; KEY C, SCALE MINOR PENT, SWING EVEN, PURE OFF"> <img src="screenshots/glo2.png" width="320" alt="GLO 2: TEMPO 100 BPM, CONCERT A = 440, MIDI CH OMNI, SYNC AUTO"></p>
 
-- **KEY**: the tonic.
+- **KEY**: the tonic. Turning it moves the notes sounding with it.
 - **The keyboard on GLO chooses the KEY** (on the GLO pages only: the keys play no notes there). The **SEQ and the ARP
   move with it**, by the nearest way. The footer says how far they moved.
+- **The notes sounding move with the KEY too**, held with HOLD or not, whether you press a key on GLO or turn the KEY
+  knob: their motors slide to the new notes (with their TORQUE and BOUNCE). Hold a chord with SEL, go to GLO and
+  play the keys: the chord follows.
 - **SCALE**: 48 scales (the classics, the modes, pentatonics, ragas, maqam-like, Japanese, just intonation...), the very
   last step after the keys, MIDI, the ARP and the SEQ: every key plays the nearest note of the scale. **CHROMATIC**
   plays every key as it is. ZOETROPE starts in **MINOR PENT**.
