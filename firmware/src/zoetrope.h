@@ -137,7 +137,7 @@ static volatile int32_t out_lev_pub, lim_pub = Q15;
 static volatile uint32_t lfo_ph_pub;
 
 /* ======================================================================================= the notes (queue) */
-enum { EV_OFF, EV_ON, EV_ALL_OFF };
+enum { EV_OFF, EV_ON, EV_ALL_OFF, EV_SHIFT };   /* (EV_SHIFT: every note sounding moves by pitch) */
 typedef struct { uint8_t type, note; int16_t pitch; } nev_t;   /* pitch Q8 (the scale already in it) */
 #define NQ 64u
 static nev_t nq[NQ];
@@ -149,10 +149,10 @@ static void ev_send(uint8_t type, uint8_t note, int32_t pitch)   /* (the main lo
     nq[nq_w % NQ] = e;
     nq_w++;
 }
-static void note_send(uint8_t on, uint8_t note, int32_t pitch, int32_t vel)   /* (on 2 = all off) */
+static void note_send(uint8_t on, uint8_t note, int32_t pitch, int32_t vel)   /* (on 2 = all off, 3 = move by pitch) */
 {
     (void)vel;
-    ev_send(on == 2u ? EV_ALL_OFF : on ? EV_ON : EV_OFF, note, pitch);
+    ev_send(on == 3u ? EV_SHIFT : on == 2u ? EV_ALL_OFF : on ? EV_ON : EV_OFF, note, pitch);
 }
 
 /* ============================================================================================== the motors */
@@ -451,6 +451,10 @@ static void zoetrope_block(int32_t *out, uint32_t frames)
         switch (e.type) {
         case EV_ON: key_on(e.note, e.pitch); break;
         case EV_OFF: key_off(e.note); break;
+        case EV_SHIFT:                          /* (a new KEY: the motors sounding are driven to their notes moved) */
+            for (uint32_t i = 0; i < NVOI; i++)
+                if (vo[i].gate || vo[i].held || vo[i].env) vo[i].target = clampi(vo[i].target + e.pitch, 12 * 256, 120 * 256);
+            break;
         default: keys_all_off(); break;
         }
     }
