@@ -573,8 +573,8 @@ static void zoetrope_block(int32_t *out, uint32_t frames)
                     lamp_lp += (int32_t)(((int64_t)lamp_f * lamp_bp) >> 16);
                     int32_t hp = (mul15(x, lamp_in) << 4) - lamp_lp - (int32_t)(((int64_t)lamp_q * lamp_bp) >> 15);
                     lamp_bp += (int32_t)(((int64_t)lamp_f * hp) >> 16);
-                    lamp_bp = clampi(lamp_bp, -(1 << 22), 1 << 22);
-                    lamp_lp = clampi(lamp_lp, -(1 << 22), 1 << 22);
+                    lamp_bp = clampi(lamp_bp, -(1 << 23), 1 << 23);
+                    lamp_lp = clampi(lamp_lp, -(1 << 23), 1 << 23);
                     x = lamp_lp >> 4;
                 }
             }
