@@ -1,0 +1,12 @@
+{
+  "what": "A motor synth: four motors spin printed discs in front of a light sensor, and what it reads is the sound. A key drives a motor to its note: TORQUE (it spins up), BOUNCE (it swings past), BRAKE (the pitch falls as it stops), WOBBLE. 8 DISCS of three rings, RING moves the sensor across them, FOCUS blurs the print. SEL: HOLD, or POWER CUT (the motors wind down, then spin back up). Then a lamp-lit filter, a shutter with SWING, a rotor, in series.",
+  "kinds": [
+    "synth",
+    "experimental"
+  ],
+  "play": "https://joakimeriksson.github.io/fm1-emu/",
+  "cheat": "https://github.com/jaak-stjaaques/Zoetrope/blob/main/docs/OPERATOR-MANUAL.md",
+  "image": "docs/fmhub-card.png",
+  "color": "#FFAE40",
+  "sounds": "presets"
+}

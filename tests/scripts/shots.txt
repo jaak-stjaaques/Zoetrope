@@ -1,0 +1,65 @@
+# The screenshots of docs/screenshots and the hub card: tests/run_host.sh tests/scripts/shots.txt (ZOETROPE)
+# boot 900, home 3150, edit 3500, env 3900, lamp 4300, shutter 4700, rotor 5100, lfo 6000, arp 7200,
+# seq (notes and motion) 14000, glo 14400, glo 2 14700
+# buttons: 0 OCT- 1 OCT+ 2 FX 3 SEL 4 ENV 5 LFO 6 EDIT 7 GLO 8 HOME 9 SAVE 10 ARP 11 SEQ 12 PLAY 13 REC
+# encoders: 0 SELECT 1 ALGORITHM 2..5 KNOB1..4 6 PRESETS
+# keys: bit 0 = F3; C4 = bit 7, E4 bit 11, G4 bit 14, C5 bit 19 (C minor pentatonic: E4 sounds as D#4)
+900 shot
+1250 keys 0
+1300 enc 6 1
+1400 keys 0x84880
+3150 shot
+3200 btn 6
+3500 shot
+3600 btn 4
+3900 shot
+4000 btn 2
+4300 shot
+4400 btn 2
+4450 enc 5 30
+4700 shot
+4800 btn 2
+4850 enc 5 30
+5100 shot
+5150 keys 0
+5450 keys 0
+5500 btn 5
+5600 btn 5
+5700 enc 4 10
+6000 shot
+6050 btn 10
+6100 btn 10
+6200 keys 0x84080
+7200 shot
+7300 keys 0
+7400 btn 10
+7500 btn 10
+8000 btn 13
+8100 keys 0x80
+8200 keys 0
+8300 keys 0x800
+8400 keys 0
+8500 btn 3
+8600 keys 0x4000
+8700 keys 0
+8800 keys 0x80000
+8900 keys 0
+9000 btn 13
+9100 btn 12
+9200 btn 13
+9300 btn 8
+9400 enc 3 -14
+9700 enc 3 14
+10000 enc 3 -14
+10300 enc 3 14
+10600 enc 5 20
+10900 enc 5 -20
+12700 btn 13
+12800 btn 11
+14000 shot
+14100 btn 12
+14200 btn 7
+14400 shot
+14500 btn 7
+14700 shot
+16000 end
