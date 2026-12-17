@@ -1,13 +1,16 @@
 # ZOETROPE (on Dinghy): build the packages on GitHub, run the host tests, and on a tag vX.Y publish the release with a build
 # attestation (actions/attest-build-provenance): the Firmware Hub shows "Built from source" for exactly these files.
 # The JieLi toolchain comes from pkgman.jieliapp.com (tools/get_toolchain.sh), the AC79 SDK from gitee.com, as in
-# sloopDX's and OberVave's workflows. Run by hand (workflow_dispatch) for a test build without a release.
+# sloopDX's and OberVave's workflows. A pull request into main is built and tested too (its packages: the run's
+# artifact). Run by hand (workflow_dispatch) for a test build without a release.
 name: release
 
 on:
   push:
     branches: [main]
     tags: ['v*']
+  pull_request:                # (a pull request into main: built and tested, the packages as an artifact; no release)
+    branches: [main]
   workflow_dispatch:
 
 jobs:
