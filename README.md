@@ -1,7 +1,7 @@
 # ZOETROPE
 
 <p align="center">
-  <img src="docs/screenshots/boot.png" width="320" alt="ZOETROPE boot screen: a slotted drum on a stand; through its slits, the frames of a bouncing ball lit in amber; ZOETROPE, FOUR MOTORS, ONE LIGHT">
+  <img src="docs/screenshots/boot.png" width="320" alt="ZOETROPE boot screen: a slotted drum on a stand; through its slits, the frames of a bouncing ball lit in amber; ZOETROPE">
   <img src="docs/screenshots/home.png" width="320" alt="HOME page: four spinning discs with rings of print, an amber dot of light on each, the notes C4 F4 G4 C5 under them; DISC CRESCENT, RING INNER+MID, FOCUS 46%, TORQUE 127 MS">
 </p>
 <p align="center">
@@ -37,7 +37,7 @@ here the motors, discs and sensor are modelled in the firmware.
 
 [Read the operator manual](docs/OPERATOR-MANUAL.md) · [Credits and licenses](LICENSING.md) · [Changelog](CHANGELOG.md)
 
-**Version 0.0.2** builds as `zoetrope_0.0.2.fwsc` (on the `build` branch; a tagged release: `zoetrope-0.0.2.fwsc`). The
+**Version 0.0.3** builds as `zoetrope_0.0.3.fwsc` (on the `build` branch; a tagged release: `zoetrope-0.0.3.fwsc`). The
 host tests and the sound check pass.
 
 ## Build

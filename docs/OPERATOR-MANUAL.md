@@ -2,7 +2,7 @@
 
 ## The idea in one minute
 
-<p align="center"><img src="screenshots/boot.png" width="320" alt="The boot screen: a slotted drum on a stand; through its slits, the frames of a bouncing ball lit in amber; ZOETROPE, FOUR MOTORS, ONE LIGHT"></p>
+<p align="center"><img src="screenshots/boot.png" width="320" alt="The boot screen: a slotted drum on a stand; through its slits, the frames of a bouncing ball lit in amber; ZOETROPE"></p>
 
 ZOETROPE is a **motor synth** for the **M‑VAVE FM‑1**. Inside it, **four motors** each spin a **printed disc** in front
 of a **light sensor**. The print is light and dark (soft gradients, sharp spokes, narrow slits...), and as the disc turns

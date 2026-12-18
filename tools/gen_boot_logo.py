@@ -73,9 +73,6 @@ x = (240 * S - total) / 2
 for i, (ch, w) in enumerate(zip(text, widths)):
     d.text((x, 158 * S), ch, font=font, fill=INK)
     x += w + gap
-small = ImageFont.truetype(str(root / "assets/fonts/IBMPlexMono-Medium.ttf"), 9 * S)
-sub = "FOUR MOTORS, ONE LIGHT"
-d.text(((240 * S - d.textlength(sub, font=small)) / 2, 189 * S), sub, font=small, fill=mix(LAMP, 0.9))
 
 image = img.resize((240, 240), Image.LANCZOS)
 image = image.quantize(colors=96, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).convert("RGB")
