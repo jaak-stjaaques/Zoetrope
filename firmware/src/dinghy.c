@@ -887,10 +887,25 @@ static void draw_lamp_pic(void)
 {
     int32_t W = (int32_t)UI_WIDTH, lt = lamp_pub;
     uint8_t open = pat.v[PR_LAMP_BASE] >= 100u;
-    int32_t bx = 16, by = 30;
-    cv_disc(bx, by, 15, blend(C_BG, C_LAMP, open ? 20 : 30 + lt * 90 / 32768));
-    cv_disc(bx, by, 10, blend(C_LAMP_DIM, C_LAMP, open ? 0 : 40 + lt * 216 / 32768));
-    cv_rect(bx - 4, by + 12, 9, 6, C_OFF);
+    int32_t bx = 17, by = 20;
+    /* the bulb: its glass (a glow as bright as the light), the hot middle, the glass narrowing into the neck */
+    uint16_t glass = blend(C_BG, C_LAMP, open ? 20 : 30 + lt * 90 / 32768);
+    cv_disc(bx, by, 14, glass);
+    for (int32_t y = 0; y < 8; y++) cv_rect(bx - 9 + y / 2, by + 10 + y, 19 - y, 1, glass);
+    cv_disc(bx, by, 9, blend(C_LAMP_DIM, C_LAMP, open ? 0 : 40 + lt * 216 / 32768));
+    /* the screw base: a collar, four turns of thread (each turn a ridge leaning to the right), the black insulator
+     * and the contact at the tip */
+    int32_t y0 = by + 18;
+    cv_rect(bx - 6, y0, 13, 2, C_INK_DIM);
+    for (int32_t t = 0; t < 4; t++) {
+        int32_t y = y0 + 2 + t * 4;
+        cv_rect(bx - 6, y, 13, 2, C_OFF);       /* the ridge */
+        cv_rect(bx - 5, y + 2, 11, 2, C_SLATE);  /* the groove */
+        cv_pset(bx - 7, y, C_OFF);              /* (the ridge pokes out at the edges, a step lower on the right) */
+        cv_pset(bx + 7, y + 1, C_OFF);
+    }
+    cv_rect(bx - 4, y0 + 18, 9, 2, C_GRAPH);    /* the insulator */
+    cv_rect(bx - 2, y0 + 20, 5, 2, C_OFF);      /* the contact */
     /* the curve: flat, a bump of PEAK at the cutoff, then falling 12 dB an octave (on a line from C2 to C9) */
     int32_t x0 = 42, w = W - x0, base = PIC_H - 6, top = 14, lo = 36 * 256, span = 84 * 256;
     int32_t cut = lamp_base_of(pat.v[PR_LAMP_BASE]) + (int32_t)(((int64_t)(pat.v[PR_LAMP_SENSE] * 72 * 256 / 100) * lt) >> 15);

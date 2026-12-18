@@ -126,7 +126,7 @@ motor shapes the pitch. With a long RELEASE and a BRAKE you hear the note fall a
 
 ## FX: LAMP
 
-<p align="center"><img src="screenshots/lamp.png" width="320" alt="FX LAMP: a glowing bulb and the filter's curve, NOW 8.4 KHZ; BASE 587 HZ, SENSE 3.8 OCT, GLOW 479 MS, PEAK 30%"></p>
+<p align="center"><img src="screenshots/lamp.png" width="320" alt="FX LAMP: a glowing light bulb with its screw base, and the filter's curve, NOW 8.4 KHZ; BASE 587 HZ, SENSE 3.8 OCT, GLOW 479 MS, PEAK 30%"></p>
 
 A low-pass filter opened by a lamp. The louder the sound, the brighter the lamp and the more the filter opens; when
 the sound drops, the glow fades **slowly**. Notes bloom open and then darken.
@@ -137,7 +137,7 @@ the sound drops, the glow fades **slowly**. Notes bloom open and then darken.
 - **GLOW**: how slowly the light fades, from **40 ms** to about **2 s**.
 - **PEAK**: a resonance at the cutoff. Turning it up also turns down what goes in, so it rings but doesn't get louder.
 
-The picture shows the bulb lit as brightly as the lamp is, and the filter's curve where the light puts it right now.
+The picture shows a light bulb (glass and screw base) lit as brightly as the lamp is, and the filter's curve where the light puts it right now.
 
 ## FX: SHUTTER
 

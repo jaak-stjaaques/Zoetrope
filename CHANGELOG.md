@@ -4,6 +4,8 @@
 
 - The boot screen: the logo and the name only (the line FOUR MOTORS, ONE LIGHT under the name is gone), in the
   screenshots, the README, the manual and the Firmware Hub card too.
+- FX LAMP: the bulb drawn as a light bulb, its glass narrowing into a screw base (a collar, four turns of thread,
+  the insulator and the contact at the tip).
 
 ## 0.0.2
 
